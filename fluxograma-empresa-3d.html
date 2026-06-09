@@ -15,12 +15,10 @@
       padding: 24px 16px 60px;
     }
 
-    /* ── HEADER ── */
     .header { text-align: center; margin-bottom: 36px; }
     .header h1 { font-size: 1.8rem; font-weight: 700; color: #f1f5f9; letter-spacing: -0.5px; }
     .header p  { color: #94a3b8; margin-top: 6px; font-size: 0.95rem; }
 
-    /* ── GLOBAL PROGRESS ── */
     .global-progress {
       background: #1e293b;
       border: 1px solid #334155;
@@ -59,10 +57,8 @@
     }
     .reset-btn:hover { border-color: #ef4444; color: #ef4444; }
 
-    /* ── FLOW ── */
     .flow { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 
-    /* ── PHASE CARD ── */
     .phase-card {
       width: 100%;
       background: #1e293b;
@@ -73,6 +69,7 @@
     }
     .phase-card.status-inprogress { border-color: #f59e0b; }
     .phase-card.status-done       { border-color: #10b981; }
+    .phase-card.new-phase         { border-left: 3px solid #818cf8; }
 
     .phase-header {
       display: flex;
@@ -105,15 +102,10 @@
     .status-inprogress .phase-mini-fill { background: #f59e0b; }
     .status-done       .phase-mini-fill { background: #10b981; width: 100%; }
 
-    /* ── TASK LIST ── */
     .task-list { display: none; padding: 8px 16px 4px; flex-direction: column; gap: 2px; }
     .phase-card.open .task-list { display: flex; }
 
-    /* ── TASK ITEM ── */
-    .task-item {
-      border-radius: 10px;
-      overflow: hidden;
-    }
+    .task-item { border-radius: 10px; overflow: hidden; }
     .task-row {
       display: flex;
       align-items: flex-start;
@@ -156,7 +148,6 @@
     }
     .task-item.checked .task-label { color: #475569; text-decoration: line-through; }
 
-    /* Note toggle button */
     .note-toggle-btn {
       background: none;
       border: none;
@@ -169,15 +160,11 @@
       flex-shrink: 0;
       line-height: 1;
     }
-    .note-toggle-btn:hover        { color: #94a3b8; background: #334155; }
-    .note-toggle-btn.has-note     { color: #f59e0b; }
-    .note-toggle-btn.note-open    { color: #60a5fa; background: #1d3a5f; }
+    .note-toggle-btn:hover     { color: #94a3b8; background: #334155; }
+    .note-toggle-btn.has-note  { color: #f59e0b; }
+    .note-toggle-btn.note-open { color: #60a5fa; background: #1d3a5f; }
 
-    /* Task note area */
-    .task-note-wrap {
-      display: none;
-      padding: 0 12px 10px 40px;
-    }
+    .task-note-wrap { display: none; padding: 0 12px 10px 40px; }
     .task-note-wrap.open { display: block; }
     .task-note-input {
       width: 100%;
@@ -196,11 +183,7 @@
     .task-note-input:focus { border-color: #60a5fa; color: #e2e8f0; }
     .task-note-input::placeholder { color: #475569; }
 
-    /* ── PHASE NOTE ── */
-    .phase-note-section {
-      padding: 4px 16px 16px;
-      display: none;
-    }
+    .phase-note-section { padding: 4px 16px 16px; display: none; }
     .phase-card.open .phase-note-section { display: block; }
     .phase-note-label {
       font-size: 0.72rem;
@@ -228,12 +211,10 @@
     .phase-note-input:focus { border-color: #60a5fa; color: #e2e8f0; }
     .phase-note-input::placeholder { color: #475569; }
 
-    /* ── ARROW ── */
     .arrow-connector { display: flex; flex-direction: column; align-items: center; padding: 4px 0; }
     .arrow-line { width: 2px; height: 22px; background: #334155; }
     .arrow-head { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid #334155; }
 
-    /* ── LEGEND ── */
     .legend { display: flex; justify-content: center; gap: 24px; margin: 32px auto 0; max-width: 720px; flex-wrap: wrap; }
     .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: #64748b; }
     .legend-dot  { width: 10px; height: 10px; border-radius: 50%; }
@@ -246,7 +227,7 @@
 
 <div class="header">
   <h1>Empresa de Produtos 3D</h1>
-  <p>Fluxograma de construção — marque cada etapa conforme avança</p>
+  <p>Fluxograma completo — marque cada etapa conforme avança</p>
 </div>
 
 <div class="global-progress">
@@ -271,81 +252,119 @@
 <script>
 const PHASES = [
   { id:0, icon:"🎯", name:"Planejamento Inicial", tasks:[
-    "Definir o nicho principal (ex: utilidades domésticas)",
-    "Definir o nicho premium (ex: joias de resina / RPG)",
-    "Pesquisar concorrência nos marketplaces (ML, Shopee)",
-    "Definir o nome da marca",
-    "Definir orçamento inicial disponível"
+    "Definir o nicho principal (ex: utilidades domésticas, decoração)",
+    "Definir o nicho premium (ex: joias de resina, miniaturas RPG)",
+    "Pesquisar 5 concorrentes nos marketplaces: analisar preço, fotos e avaliações",
+    "Verificar se o nome de marca desejado está livre no Instagram, ML e Shopee",
+    "Definir orçamento inicial disponível e limite de gastos",
+    "Criar planilha de controle de gastos iniciais",
+    "Definir meta de faturamento para os primeiros 3 meses"
   ]},
   { id:1, icon:"⚖️", name:"Fundação Legal", tasks:[
-    "Abrir MEI no Portal Gov.br (gratuito, leva ~1 dia)",
-    "Anotar CNPJ e guardar certificado MEI",
-    "Abrir conta PJ gratuita (Nubank PJ, Inter PJ ou Mercado Pago)",
-    "Configurar emissão de Nota Fiscal (portal da prefeitura ou NFe.io)"
+    "Abrir MEI no Portal Gov.br — gratuito, processo leva ~1 dia útil",
+    "Anotar o CNPJ e guardar o Certificado MEI impresso e em nuvem (Drive/email)",
+    "Abrir conta PJ gratuita: Nubank PJ, Inter PJ ou Mercado Pago",
+    "Configurar DAS MEI em débito automático (vence dia 20, ~R$ 76/mês)",
+    "Configurar emissão de Nota Fiscal: portal da prefeitura ou NFe.io (gratuito)",
+    "Criar pasta digital com todos os documentos da empresa (CNPJ, NF, extratos)",
+    "Ler resumo do Código de Defesa do Consumidor: prazo de entrega e devolução em 7 dias"
   ]},
   { id:2, icon:"🖨️", name:"Infraestrutura", tasks:[
-    "Comprar impressora FDM (ex: Bambu Lab A1 Mini ~R$1.500)",
-    "Comprar impressora de resina (ex: Elegoo Mars 4 ~R$900)",
-    "Comprar filamentos iniciais: PLA e PETG em 3 cores (~R$600)",
-    "Comprar resinas iniciais: padrão + ABS-like (~R$300)",
-    "Montar estação de pós-processamento (lixas, primer, EPI)",
-    "Instalar software de fatiamento (Bambu Studio ou Cura — grátis)",
-    "Instalar software de design 3D (Blender ou TinkerCAD — grátis)",
-    "Fazer impressões de teste e calibrar as máquinas"
+    "Comprar impressora FDM — ex: Bambu Lab A1 Mini (~R$ 1.500)",
+    "Comprar impressora de resina — ex: Elegoo Mars 4 (~R$ 900)",
+    "Comprar filamentos iniciais: PLA e PETG em 3 cores (~R$ 600)",
+    "Comprar resinas iniciais: padrão + ABS-like (~R$ 300)",
+    "Configurar local de trabalho com ventilação adequada (resina libera vapores tóxicos)",
+    "Comprar EPI: luvas nitrílicas, óculos de proteção e máscara PFF2 para resina",
+    "Montar estação de pós-processamento: lixas (80–2000 grão), primer, tinta spray",
+    "Comprar estação de lavagem e cura para resina — ex: Elegoo Mercury (~R$ 400)",
+    "Instalar software de fatiamento: Bambu Studio ou Cura (gratuito)",
+    "Instalar software de design 3D: Blender ou TinkerCAD (gratuito)",
+    "Criar e salvar perfis de impressão para cada tipo de filamento",
+    "Fazer impressões de teste, calibrar cama e temperatura de cada máquina",
+    "Definir local de armazenamento de materiais: longe de calor, umidade e luz solar"
   ]},
   { id:3, icon:"📦", name:"Produto", tasks:[
     "Produzir 3–5 protótipos do nicho principal",
     "Produzir 2–3 protótipos do nicho premium",
-    "Definir precificação de cada produto",
-    "Comprar materiais de embalagem (caixas, bubble wrap, fita)",
-    "Fotografar todos os produtos em múltiplos ângulos",
-    "Criar logo e identidade visual no Canva (gratuito)"
+    "Criar ficha técnica de cada produto: material, peso, dimensões e tempo de impressão",
+    "Testar resistência dos produtos: queda, exposição ao calor e umidade",
+    "Definir precificação usando fórmula: (filamento + energia + tempo + embalagem) ÷ (1 – taxa – imposto)",
+    "Comprar materiais de embalagem: caixas, bubble wrap, fita, papel de seda",
+    "Fotografar todos os produtos em múltiplos ângulos com fundo limpo e boa iluminação",
+    "Criar logo e identidade visual no Canva (gratuito) — cores, fontes e estilo definidos"
   ]},
-  { id:4, icon:"🛒", name:"Canais de Venda", tasks:[
-    "Criar conta de vendedor na Shopee",
+  { id:4, icon:"💰", name:"Controle Financeiro", tasks:[
+    "Criar planilha de fluxo de caixa: registrar todas as entradas e saídas mensais",
+    "Calcular o ponto de equilíbrio: quantas vendas/mês para cobrir todos os custos fixos",
+    "Registrar custo real de cada produto: filamento + energia + tempo + embalagem + frete",
+    "Separar finanças pessoais da conta PJ — nunca misturar",
+    "Definir porcentagem do faturamento para reinvestimento (sugestão: mínimo 30%)",
+    "Criar planilha de controle de estoque de materiais com ponto de reposição",
+    "Acompanhar lucro líquido mensalmente e comparar com a meta definida na Fase 0"
+  ]},
+  { id:5, icon:"🛒", name:"Canais de Venda", tasks:[
+    "Criar conta de vendedor na Shopee (mais fácil, sem burocracia inicial)",
     "Criar conta de vendedor no Mercado Livre",
-    "Publicar 5–10 anúncios na Shopee com fotos e descrição completa",
-    "Publicar 5–10 anúncios no Mercado Livre com fotos e descrição completa",
-    "Criar perfil no Instagram com nome da marca",
+    "Configurar Mercado Pago como forma de recebimento",
+    "Publicar 5–10 anúncios na Shopee: título com palavras-chave, fotos e descrição 100% preenchida",
+    "Publicar 5–10 anúncios no Mercado Livre: título com palavras-chave, fotos e descrição completa",
+    "Definir política de frete: calcular a partir de qual valor oferecer frete grátis",
+    "Criar perfil no Instagram com nome da marca, bio e link do ML/Shopee",
     "Criar perfil no TikTok com nome da marca",
-    "Criar WhatsApp Business com catálogo de produtos"
+    "Criar WhatsApp Business com catálogo de produtos e horário de atendimento"
   ]},
-  { id:5, icon:"📬", name:"Primeiras Vendas", tasks:[
-    "Cadastrar conta no Melhor Envio (comparador de frete)",
-    "Testar fluxo completo: pedido → produção → embalagem → envio",
-    "Emitir primeira Nota Fiscal de venda",
+  { id:6, icon:"📬", name:"Primeiras Vendas", tasks:[
+    "Cadastrar conta no Melhor Envio (compara fretes e integra com lojas)",
+    "Testar fluxo completo uma vez: pedido → produção → embalagem → envio → rastreio",
+    "Criar rotina diária: verificar pedidos às 8h, produzir, embalar e enviar até 18h",
+    "Emitir Nota Fiscal para cada venda (obrigatório acima de certos valores nos marketplaces)",
+    "Criar bilhete de agradecimento personalizado para incluir dentro da embalagem",
     "Receber primeira avaliação positiva",
-    "Responder todas as perguntas e avaliações em até 24h",
+    "Responder 100% das perguntas em até 12h nos primeiros 3 meses",
     "Atingir 10 vendas no total"
   ]},
-  { id:6, icon:"📊", name:"Otimização", tasks:[
-    "Analisar quais produtos têm mais vendas e melhor margem",
-    "Pausar produtos sem saída após 30 dias",
-    "Ajustar preços com base na concorrência atual",
-    "Postar 1º vídeo TikTok mostrando o processo de impressão",
-    "Postar 3+ Reels no Instagram",
-    "Ativar Mercado Ads (R$ 10/dia só no Mercado Livre)",
+  { id:7, icon:"🤝", name:"Atendimento ao Cliente", tasks:[
+    "Criar templates de resposta para as 5 perguntas mais frequentes",
+    "Definir política de troca e devolução: 7 dias por lei, 15 dias é diferencial competitivo",
+    "Criar resposta padrão para reclamações de produto danificado ou com defeito",
+    "Criar processo de reenvio para produtos quebrados no transporte (fotografar embalagem antes)",
+    "Registrar todo feedback negativo em planilha para melhorar produtos e processos",
+    "Monitorar avaliações diariamente e responder todas publicamente com profissionalismo",
+    "Criar lista de clientes recorrentes para oferecer desconto exclusivo ou lançamentos antecipados"
+  ]},
+  { id:8, icon:"📊", name:"Otimização", tasks:[
+    "Analisar quais produtos têm mais vendas e melhor margem após 30 dias",
+    "Pausar anúncios de produtos sem saída após 30 dias sem venda",
+    "Ajustar preços e títulos dos anúncios com base na concorrência atual",
+    "Testar fotos e títulos diferentes nos anúncios (A/B: trocar 1 coisa por vez)",
+    "Postar 1º vídeo TikTok mostrando o processo de impressão do início ao fim",
+    "Criar rotina de conteúdo: 3 posts/semana no Instagram, 2 vídeos/semana no TikTok",
+    "Ativar Mercado Ads (R$ 10/dia no Mercado Livre) e acompanhar ROI semanalmente",
     "Atingir 50 vendas no total"
   ]},
-  { id:7, icon:"🚀", name:"Expansão", tasks:[
+  { id:9, icon:"🚀", name:"Expansão", tasks:[
     "Abrir conta vendedor na Amazon.com.br",
-    "Abrir conta no Elo7 (artesanato e produtos criativos)",
-    "Criar loja própria na Nuvemshop (plano gratuito)",
-    "Desenvolver 5+ produtos exclusivos ou personalizados",
-    "Avaliar a compra de uma segunda impressora",
-    "Contatar 3 empresas para orçamento B2B (brindes corporativos)"
+    "Abrir conta no Elo7 (forte para artesanato e produtos criativos)",
+    "Criar loja própria na Nuvemshop (plano gratuito disponível)",
+    "Desenvolver 5+ produtos exclusivos ou personalizáveis com nome/logo do cliente",
+    "Criar linha de produtos sazonais: Natal, Dia das Mães, Páscoa, Dia dos Namorados",
+    "Avaliar a compra de uma segunda impressora para aumentar capacidade",
+    "Contatar 3 empresas locais para orçamento B2B: brindes corporativos, peças customizadas"
   ]},
-  { id:8, icon:"🏭", name:"Escala", tasks:[
-    "Contratar contador e migrar para ME / Simples Nacional",
-    "Contratar designer freelancer para novos modelos 3D",
-    "Negociar contrato de frete com Jadlog ou Total Express",
-    "Implantar ERP (Bling ~R$99/mês) para gestão de pedidos",
-    "Abrir conta no Etsy (mercado internacional)",
-    "Definir meta de expansão: novas impressoras ou equipe"
+  { id:10, icon:"🏭", name:"Escala", tasks:[
+    "Contratar contador e analisar migração para ME / Simples Nacional",
+    "Contratar designer freelancer para criação de novos modelos 3D exclusivos",
+    "Negociar contrato de frete com Jadlog ou Total Express para reduzir custo por envio",
+    "Implantar ERP Bling (~R$ 99/mês) para integrar ML, Shopee e loja própria",
+    "Criar manual de processos: como produzir cada produto (permite delegar no futuro)",
+    "Implementar controle de qualidade formal: checklist antes de cada envio",
+    "Abrir conta no Etsy para alcançar mercado internacional",
+    "Definir meta de expansão: farm de impressoras, novos nichos ou contratação de equipe"
   ]}
 ];
 
-const KEY = "3d-empresa-v2";
+const KEY = "3d-empresa-v3";
 
 function getState() {
   try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
@@ -401,13 +420,11 @@ function buildFlow() {
     if (st === "inprogress") { badgeClass = "badge-inprogress"; badgeText = "Em Andamento"; }
     if (st === "done")       { badgeClass = "badge-done";       badgeText = "Concluída ✓"; }
 
-    // Build task items HTML
     const tasksHTML = phase.tasks.map((task, i) => {
-      const checked    = s[`ck-${phase.id}-${i}`] ? "checked" : "";
-      const itemClass  = s[`ck-${phase.id}-${i}`] ? "task-item checked" : "task-item";
-      const taskNote   = escHtml(s[`tn-${phase.id}-${i}`] || "");
-      const hasNote    = taskNote.length > 0;
-      const btnExtra   = hasNote ? " has-note" : "";
+      const checked   = s[`ck-${phase.id}-${i}`] ? "checked" : "";
+      const itemClass = s[`ck-${phase.id}-${i}`] ? "task-item checked" : "task-item";
+      const taskNote  = escHtml(s[`tn-${phase.id}-${i}`] || "");
+      const hasNote   = taskNote.length > 0;
       return `
         <div class="${itemClass}" id="ti-${phase.id}-${i}">
           <div class="task-row">
@@ -415,7 +432,7 @@ function buildFlow() {
               onchange="toggleTask(${phase.id},${i},this)"
               onclick="event.stopPropagation()">
             <span class="task-label">${escHtml(task)}</span>
-            <button class="note-toggle-btn${btnExtra}"
+            <button class="note-toggle-btn${hasNote ? " has-note" : ""}"
               id="ntb-${phase.id}-${i}"
               title="Anotação desta tarefa"
               onclick="toggleTaskNote(${phase.id},${i})">✏️</button>
@@ -429,15 +446,16 @@ function buildFlow() {
     }).join("");
 
     const phaseNote = escHtml(s[`pn-${phase.id}`] || "");
+    const isNew = phase.id === 4 || phase.id === 7;
 
     const card = document.createElement("div");
-    card.className = `phase-card status-${st}`;
+    card.className = `phase-card status-${st}${isNew ? " new-phase" : ""}`;
     card.id = `card-${phase.id}`;
     card.innerHTML = `
       <div class="phase-header" onclick="toggleCard(${phase.id})">
         <div class="phase-icon">${phase.icon}</div>
         <div class="phase-info">
-          <div class="phase-label">Fase ${phase.id}</div>
+          <div class="phase-label">Fase ${idx}</div>
           <div class="phase-name">${escHtml(phase.name)}</div>
         </div>
         <div class="phase-meta">
@@ -453,7 +471,7 @@ function buildFlow() {
       <div class="phase-note-section">
         <div class="phase-note-label">📋 Notas da fase</div>
         <textarea class="phase-note-input"
-          placeholder="Anote aqui informações importantes desta fase: decisões tomadas, contatos, CNPJ, links, datas..."
+          placeholder="Anote aqui informações importantes: decisões tomadas, CNPJ, contatos, links, datas..."
           oninput="savePhaseNote(${phase.id},this)">${phaseNote}</textarea>
       </div>`;
 
@@ -501,8 +519,7 @@ function saveTaskNote(pid, idx, el) {
   const s = getState();
   s[`tn-${pid}-${idx}`] = el.value;
   saveState(s);
-  const btn = document.getElementById(`ntb-${pid}-${idx}`);
-  btn.classList.toggle("has-note", el.value.trim().length > 0);
+  document.getElementById(`ntb-${pid}-${idx}`).classList.toggle("has-note", el.value.trim().length > 0);
 }
 
 function savePhaseNote(pid, el) {
