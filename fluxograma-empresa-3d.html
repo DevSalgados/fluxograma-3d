@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluxograma — Empresa de Produtos 3D</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+
+    /* ── HEADER ── */
+    .header { text-align: center; margin-bottom: 36px; }
+    .header h1 { font-size: 1.8rem; font-weight: 700; color: #f1f5f9; letter-spacing: -0.5px; }
+    .header p  { color: #94a3b8; margin-top: 6px; font-size: 0.95rem; }
+
+    /* ── GLOBAL PROGRESS ── */
+    .global-progress {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 20px 24px;
+      max-width: 720px;
+      margin: 0 auto 40px;
+    }
+    .global-progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .global-progress-header span   { font-size: 0.9rem; color: #94a3b8; }
+    .global-progress-header strong { font-size: 1.1rem; color: #f1f5f9; }
+    .progress-bar-track { height: 10px; background: #334155; border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill  {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+      background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #10b981 100%);
+      background-size: 300% 100%;
+    }
+    .reset-btn {
+      display: block;
+      margin: 14px auto 0;
+      padding: 8px 20px;
+      background: transparent;
+      border: 1px solid #475569;
+      color: #94a3b8;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: all 0.2s;
+    }
+    .reset-btn:hover { border-color: #ef4444; color: #ef4444; }
+
+    /* ── FLOW ── */
+    .flow { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+    /* ── PHASE CARD ── */
+    .phase-card {
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .phase-card.status-inprogress { border-color: #f59e0b; }
+    .phase-card.status-done       { border-color: #10b981; }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .phase-header:hover { background: #263348; }
+
+    .phase-icon { font-size: 1.5rem; min-width: 36px; text-align: center; }
+    .phase-info { flex: 1; }
+    .phase-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b; margin-bottom: 2px; }
+    .phase-name  { font-size: 1rem; font-weight: 600; color: #f1f5f9; }
+    .phase-meta  { display: flex; align-items: center; gap: 12px; }
+    .phase-count { font-size: 0.8rem; color: #64748b; white-space: nowrap; }
+
+    .status-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .badge-pending    { background: #1e3a5f22; color: #64748b;  border: 1px solid #334155; }
+    .badge-inprogress { background: #f59e0b22; color: #f59e0b;  border: 1px solid #f59e0b66; }
+    .badge-done       { background: #10b98122; color: #10b981;  border: 1px solid #10b98166; }
+
+    .chevron { color: #475569; font-size: 1rem; transition: transform 0.25s; min-width: 16px; }
+    .phase-card.open .chevron { transform: rotate(180deg); }
+
+    .phase-mini-bar  { height: 3px; background: #0f172a; }
+    .phase-mini-fill { height: 100%; transition: width 0.4s ease; }
+    .status-pending    .phase-mini-fill { background: #334155; width: 0%; }
+    .status-inprogress .phase-mini-fill { background: #f59e0b; }
+    .status-done       .phase-mini-fill { background: #10b981; width: 100%; }
+
+    /* ── TASK LIST ── */
+    .task-list { display: none; padding: 8px 16px 4px; flex-direction: column; gap: 2px; }
+    .phase-card.open .task-list { display: flex; }
+
+    /* ── TASK ITEM ── */
+    .task-item {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px 8px 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border-radius: 10px;
+    }
+    .task-row:hover { background: #263348; }
+
+    .task-item input[type="checkbox"] {
+      appearance: none;
+      width: 18px; height: 18px; min-width: 18px;
+      border: 2px solid #475569;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 1px;
+      position: relative;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .task-item input[type="checkbox"]:checked { background: #10b981; border-color: #10b981; }
+    .task-item input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 3px; top: 0px;
+      width: 6px; height: 10px;
+      border: 2px solid white;
+      border-top: none; border-left: none;
+      transform: rotate(45deg);
+    }
+
+    .task-label {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+      flex: 1;
+      transition: color 0.2s;
+    }
+    .task-item.checked .task-label { color: #475569; text-decoration: line-through; }
+
+    /* Note toggle button */
+    .note-toggle-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #475569;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.2s;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .note-toggle-btn:hover        { color: #94a3b8; background: #334155; }
+    .note-toggle-btn.has-note     { color: #f59e0b; }
+    .note-toggle-btn.note-open    { color: #60a5fa; background: #1d3a5f; }
+
+    /* Task note area */
+    .task-note-wrap {
+      display: none;
+      padding: 0 12px 10px 40px;
+    }
+    .task-note-wrap.open { display: block; }
+    .task-note-input {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      font-family: inherit;
+      padding: 8px 10px;
+      resize: vertical;
+      min-height: 60px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .task-note-input:focus { border-color: #60a5fa; color: #e2e8f0; }
+    .task-note-input::placeholder { color: #475569; }
+
+    /* ── PHASE NOTE ── */
+    .phase-note-section {
+      padding: 4px 16px 16px;
+      display: none;
+    }
+    .phase-card.open .phase-note-section { display: block; }
+    .phase-note-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 6px;
+      padding-left: 4px;
+    }
+    .phase-note-input {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      font-family: inherit;
+      padding: 10px 14px;
+      resize: vertical;
+      min-height: 72px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .phase-note-input:focus { border-color: #60a5fa; color: #e2e8f0; }
+    .phase-note-input::placeholder { color: #475569; }
+
+    /* ── ARROW ── */
+    .arrow-connector { display: flex; flex-direction: column; align-items: center; padding: 4px 0; }
+    .arrow-line { width: 2px; height: 22px; background: #334155; }
+    .arrow-head { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 10px solid #334155; }
+
+    /* ── LEGEND ── */
+    .legend { display: flex; justify-content: center; gap: 24px; margin: 32px auto 0; max-width: 720px; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: #64748b; }
+    .legend-dot  { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-pending    { background: #475569; }
+    .dot-inprogress { background: #f59e0b; }
+    .dot-done       { background: #10b981; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Empresa de Produtos 3D</h1>
+  <p>Fluxograma de construção — marque cada etapa conforme avança</p>
+</div>
+
+<div class="global-progress">
+  <div class="global-progress-header">
+    <span>Progresso geral</span>
+    <strong id="global-label">0 de 0 tarefas</strong>
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="global-fill" style="width:0%"></div>
+  </div>
+  <button class="reset-btn" onclick="resetAll()">Resetar tudo</button>
+</div>
+
+<div class="flow" id="flow"></div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot dot-pending"></div>Pendente</div>
+  <div class="legend-item"><div class="legend-dot dot-inprogress"></div>Em Andamento</div>
+  <div class="legend-item"><div class="legend-dot dot-done"></div>Concluída</div>
+</div>
+
+<script>
+const PHASES = [
+  { id:0, icon:"🎯", name:"Planejamento Inicial", tasks:[
+    "Definir o nicho principal (ex: utilidades domésticas)",
+    "Definir o nicho premium (ex: joias de resina / RPG)",
+    "Pesquisar concorrência nos marketplaces (ML, Shopee)",
+    "Definir o nome da marca",
+    "Definir orçamento inicial disponível"
+  ]},
+  { id:1, icon:"⚖️", name:"Fundação Legal", tasks:[
+    "Abrir MEI no Portal Gov.br (gratuito, leva ~1 dia)",
+    "Anotar CNPJ e guardar certificado MEI",
+    "Abrir conta PJ gratuita (Nubank PJ, Inter PJ ou Mercado Pago)",
+    "Configurar emissão de Nota Fiscal (portal da prefeitura ou NFe.io)"
+  ]},
+  { id:2, icon:"🖨️", name:"Infraestrutura", tasks:[
+    "Comprar impressora FDM (ex: Bambu Lab A1 Mini ~R$1.500)",
+    "Comprar impressora de resina (ex: Elegoo Mars 4 ~R$900)",
+    "Comprar filamentos iniciais: PLA e PETG em 3 cores (~R$600)",
+    "Comprar resinas iniciais: padrão + ABS-like (~R$300)",
+    "Montar estação de pós-processamento (lixas, primer, EPI)",
+    "Instalar software de fatiamento (Bambu Studio ou Cura — grátis)",
+    "Instalar software de design 3D (Blender ou TinkerCAD — grátis)",
+    "Fazer impressões de teste e calibrar as máquinas"
+  ]},
+  { id:3, icon:"📦", name:"Produto", tasks:[
+    "Produzir 3–5 protótipos do nicho principal",
+    "Produzir 2–3 protótipos do nicho premium",
+    "Definir precificação de cada produto",
+    "Comprar materiais de embalagem (caixas, bubble wrap, fita)",
+    "Fotografar todos os produtos em múltiplos ângulos",
+    "Criar logo e identidade visual no Canva (gratuito)"
+  ]},
+  { id:4, icon:"🛒", name:"Canais de Venda", tasks:[
+    "Criar conta de vendedor na Shopee",
+    "Criar conta de vendedor no Mercado Livre",
+    "Publicar 5–10 anúncios na Shopee com fotos e descrição completa",
+    "Publicar 5–10 anúncios no Mercado Livre com fotos e descrição completa",
+    "Criar perfil no Instagram com nome da marca",
+    "Criar perfil no TikTok com nome da marca",
+    "Criar WhatsApp Business com catálogo de produtos"
+  ]},
+  { id:5, icon:"📬", name:"Primeiras Vendas", tasks:[
+    "Cadastrar conta no Melhor Envio (comparador de frete)",
+    "Testar fluxo completo: pedido → produção → embalagem → envio",
+    "Emitir primeira Nota Fiscal de venda",
+    "Receber primeira avaliação positiva",
+    "Responder todas as perguntas e avaliações em até 24h",
+    "Atingir 10 vendas no total"
+  ]},
+  { id:6, icon:"📊", name:"Otimização", tasks:[
+    "Analisar quais produtos têm mais vendas e melhor margem",
+    "Pausar produtos sem saída após 30 dias",
+    "Ajustar preços com base na concorrência atual",
+    "Postar 1º vídeo TikTok mostrando o processo de impressão",
+    "Postar 3+ Reels no Instagram",
+    "Ativar Mercado Ads (R$ 10/dia só no Mercado Livre)",
+    "Atingir 50 vendas no total"
+  ]},
+  { id:7, icon:"🚀", name:"Expansão", tasks:[
+    "Abrir conta vendedor na Amazon.com.br",
+    "Abrir conta no Elo7 (artesanato e produtos criativos)",
+    "Criar loja própria na Nuvemshop (plano gratuito)",
+    "Desenvolver 5+ produtos exclusivos ou personalizados",
+    "Avaliar a compra de uma segunda impressora",
+    "Contatar 3 empresas para orçamento B2B (brindes corporativos)"
+  ]},
+  { id:8, icon:"🏭", name:"Escala", tasks:[
+    "Contratar contador e migrar para ME / Simples Nacional",
+    "Contratar designer freelancer para novos modelos 3D",
+    "Negociar contrato de frete com Jadlog ou Total Express",
+    "Implantar ERP (Bling ~R$99/mês) para gestão de pedidos",
+    "Abrir conta no Etsy (mercado internacional)",
+    "Definir meta de expansão: novas impressoras ou equipe"
+  ]}
+];
+
+const KEY = "3d-empresa-v2";
+
+function getState() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+}
+function saveState(s) { localStorage.setItem(KEY, JSON.stringify(s)); }
+
+function phaseStatus(pid, tasks, s) {
+  const done = tasks.filter((_, i) => s[`ck-${pid}-${i}`]).length;
+  if (done === 0) return "pending";
+  if (done === tasks.length) return "done";
+  return "inprogress";
+}
+
+function updateGlobal(s) {
+  let total = 0, checked = 0;
+  PHASES.forEach(p => p.tasks.forEach((_, i) => { total++; if (s[`ck-${p.id}-${i}`]) checked++; }));
+  const pct = total ? Math.round(checked / total * 100) : 0;
+  document.getElementById("global-label").textContent = `${checked} de ${total} tarefas (${pct}%)`;
+  const fill = document.getElementById("global-fill");
+  fill.style.width = pct + "%";
+  fill.style.backgroundPosition = `${100 - pct}% 0`;
+}
+
+function updateCard(pid, tasks, s) {
+  const card = document.getElementById(`card-${pid}`);
+  if (!card) return;
+  const st = phaseStatus(pid, tasks, s);
+  card.className = card.className.replace(/\bstatus-\S+/g, "").trim() + ` status-${st}`;
+
+  const badge = card.querySelector(".status-badge");
+  badge.className = "status-badge";
+  if (st === "pending")    { badge.classList.add("badge-pending");    badge.textContent = "Pendente"; }
+  if (st === "inprogress") { badge.classList.add("badge-inprogress"); badge.textContent = "Em Andamento"; }
+  if (st === "done")       { badge.classList.add("badge-done");       badge.textContent = "Concluída ✓"; }
+
+  const done = tasks.filter((_, i) => s[`ck-${pid}-${i}`]).length;
+  const pct  = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+  card.querySelector(".phase-count").textContent = `${done}/${tasks.length}`;
+  card.querySelector(".phase-mini-fill").style.width = pct + "%";
+}
+
+function buildFlow() {
+  const flow = document.getElementById("flow");
+  const s    = getState();
+  flow.innerHTML = "";
+
+  PHASES.forEach((phase, idx) => {
+    const st   = phaseStatus(phase.id, phase.tasks, s);
+    const done = phase.tasks.filter((_, i) => s[`ck-${phase.id}-${i}`]).length;
+    const pct  = phase.tasks.length ? Math.round(done / phase.tasks.length * 100) : 0;
+
+    let badgeClass = "badge-pending", badgeText = "Pendente";
+    if (st === "inprogress") { badgeClass = "badge-inprogress"; badgeText = "Em Andamento"; }
+    if (st === "done")       { badgeClass = "badge-done";       badgeText = "Concluída ✓"; }
+
+    // Build task items HTML
+    const tasksHTML = phase.tasks.map((task, i) => {
+      const checked    = s[`ck-${phase.id}-${i}`] ? "checked" : "";
+      const itemClass  = s[`ck-${phase.id}-${i}`] ? "task-item checked" : "task-item";
+      const taskNote   = escHtml(s[`tn-${phase.id}-${i}`] || "");
+      const hasNote    = taskNote.length > 0;
+      const btnExtra   = hasNote ? " has-note" : "";
+      return `
+        <div class="${itemClass}" id="ti-${phase.id}-${i}">
+          <div class="task-row">
+            <input type="checkbox" ${checked}
+              onchange="toggleTask(${phase.id},${i},this)"
+              onclick="event.stopPropagation()">
+            <span class="task-label">${escHtml(task)}</span>
+            <button class="note-toggle-btn${btnExtra}"
+              id="ntb-${phase.id}-${i}"
+              title="Anotação desta tarefa"
+              onclick="toggleTaskNote(${phase.id},${i})">✏️</button>
+          </div>
+          <div class="task-note-wrap" id="tnw-${phase.id}-${i}">
+            <textarea class="task-note-input"
+              placeholder="Anotação para esta tarefa..."
+              oninput="saveTaskNote(${phase.id},${i},this)">${taskNote}</textarea>
+          </div>
+        </div>`;
+    }).join("");
+
+    const phaseNote = escHtml(s[`pn-${phase.id}`] || "");
+
+    const card = document.createElement("div");
+    card.className = `phase-card status-${st}`;
+    card.id = `card-${phase.id}`;
+    card.innerHTML = `
+      <div class="phase-header" onclick="toggleCard(${phase.id})">
+        <div class="phase-icon">${phase.icon}</div>
+        <div class="phase-info">
+          <div class="phase-label">Fase ${phase.id}</div>
+          <div class="phase-name">${escHtml(phase.name)}</div>
+        </div>
+        <div class="phase-meta">
+          <span class="phase-count">${done}/${phase.tasks.length}</span>
+          <span class="status-badge ${badgeClass}">${badgeText}</span>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="phase-mini-bar">
+        <div class="phase-mini-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="task-list">${tasksHTML}</div>
+      <div class="phase-note-section">
+        <div class="phase-note-label">📋 Notas da fase</div>
+        <textarea class="phase-note-input"
+          placeholder="Anote aqui informações importantes desta fase: decisões tomadas, contatos, CNPJ, links, datas..."
+          oninput="savePhaseNote(${phase.id},this)">${phaseNote}</textarea>
+      </div>`;
+
+    flow.appendChild(card);
+
+    if (idx < PHASES.length - 1) {
+      const arrow = document.createElement("div");
+      arrow.className = "arrow-connector";
+      arrow.innerHTML = `<div class="arrow-line"></div><div class="arrow-head"></div>`;
+      flow.appendChild(arrow);
+    }
+  });
+
+  updateGlobal(s);
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function toggleCard(pid) {
+  document.getElementById(`card-${pid}`).classList.toggle("open");
+}
+
+function toggleTask(pid, idx, cb) {
+  const s = getState();
+  s[`ck-${pid}-${idx}`] = cb.checked;
+  saveState(s);
+  const item = document.getElementById(`ti-${pid}-${idx}`);
+  cb.checked ? item.classList.add("checked") : item.classList.remove("checked");
+  const phase = PHASES.find(p => p.id === pid);
+  updateCard(pid, phase.tasks, s);
+  updateGlobal(s);
+}
+
+function toggleTaskNote(pid, idx) {
+  const wrap = document.getElementById(`tnw-${pid}-${idx}`);
+  const btn  = document.getElementById(`ntb-${pid}-${idx}`);
+  const open = wrap.classList.toggle("open");
+  btn.classList.toggle("note-open", open);
+  if (open) wrap.querySelector("textarea").focus();
+}
+
+function saveTaskNote(pid, idx, el) {
+  const s = getState();
+  s[`tn-${pid}-${idx}`] = el.value;
+  saveState(s);
+  const btn = document.getElementById(`ntb-${pid}-${idx}`);
+  btn.classList.toggle("has-note", el.value.trim().length > 0);
+}
+
+function savePhaseNote(pid, el) {
+  const s = getState();
+  s[`pn-${pid}`] = el.value;
+  saveState(s);
+}
+
+function resetAll() {
+  if (!confirm("Tem certeza? Isso vai apagar todos os checks e anotações.")) return;
+  localStorage.removeItem(KEY);
+  buildFlow();
+}
+
+buildFlow();
+</script>
+</body>
+</html>
