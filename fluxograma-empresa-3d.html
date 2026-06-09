@@ -13,6 +13,45 @@
       color: #e2e8f0;
       min-height: 100vh;
       padding: 24px 16px 60px;
+      padding-top: 76px;
+    }
+
+    /* ── CLOCK BAR ── */
+    .clock-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 52px;
+    }
+    .clock-brand {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .clock-time {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    .clock-time span.sep {
+      color: #334155;
+      animation: blink 1s step-start infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .clock-date {
+      font-size: 0.78rem;
+      color: #64748b;
+      text-align: right;
     }
 
     .header { text-align: center; margin-bottom: 36px; }
@@ -224,6 +263,12 @@
   </style>
 </head>
 <body>
+
+<div class="clock-bar">
+  <span class="clock-brand">Empresa 3D</span>
+  <span class="clock-time" id="clock-time">00<span class="sep">:</span>00<span class="sep">:</span>00</span>
+  <span class="clock-date" id="clock-date"></span>
+</div>
 
 <div class="header">
   <h1>Empresa de Produtos 3D</h1>
@@ -535,6 +580,23 @@ function resetAll() {
 }
 
 buildFlow();
+
+// ── CLOCK ──
+const DAYS   = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
+const MONTHS = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+
+function updateClock() {
+  const now = new Date();
+  const h  = String(now.getHours()).padStart(2,"0");
+  const m  = String(now.getMinutes()).padStart(2,"0");
+  const sc = String(now.getSeconds()).padStart(2,"0");
+  document.getElementById("clock-time").innerHTML =
+    `${h}<span class="sep">:</span>${m}<span class="sep">:</span>${sc}`;
+  document.getElementById("clock-date").innerHTML =
+    `${DAYS[now.getDay()]}<br>${now.getDate()} de ${MONTHS[now.getMonth()]} de ${now.getFullYear()}`;
+}
+updateClock();
+setInterval(updateClock, 1000);
 </script>
 </body>
 </html>
